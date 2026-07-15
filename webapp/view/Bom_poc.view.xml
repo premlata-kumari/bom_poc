@@ -1,0 +1,39 @@
+<mvc:View controllerName="poc1.controller.Bom_poc"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <VBox id="graphBox" class="sapUiSmallMargin">
+                <Title id="graphTitle" text="HRMS Workforce Dashboard" level="H2" />
+                <Text id="graphText" text="Explore live workforce insights with interactive charts" class="sapUiSmallMarginBottom" />
+
+                <SegmentedButton id="chartMode" selectedKey="headcount" class="sapUiSmallMarginBottom">
+                    <items>
+                        <SegmentedButtonItem id="headcountItem" text="Headcount" key="headcount" />
+                        <SegmentedButtonItem id="attendanceItem" text="Attendance" key="attendance" />
+                        <SegmentedButtonItem id="attritionItem" text="Attrition" key="attrition" />
+                    </items>
+                </SegmentedButton>
+
+                <HBox id="chartHBox" width="100%" wrap="Wrap">
+                    <VBox id="chartPanelVBox" width="60%" class="sapUiSmallMarginEnd sapUiSmallMarginBottom">
+                        <Panel id="workforcePanel" headerText="Workforce Distribution" backgroundDesign="Transparent">
+                            <content>
+                                <core:HTML id="mainChartHtml" />
+                            </content>
+                        </Panel>
+                    </VBox>
+
+                    <VBox id="insightVBox" width="35%" class="sapUiSmallMarginBottom">
+                        <Panel id="insightPanel" headerText="Key Insights" backgroundDesign="Transparent">
+                            <content>
+                                <core:HTML id="insightChartHtml" />
+                            </content>
+                        </Panel>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
